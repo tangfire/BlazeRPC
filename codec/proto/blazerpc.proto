@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package codecproto;
+
+option go_package = "BlazeRPC/codec/codecproto";
+
+message Header {
+  string service_method = 1;
+  uint64 seq = 2;
+  string error = 3;
+  map<string, string> metadata = 4;
+}

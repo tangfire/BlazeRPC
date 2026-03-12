@@ -183,6 +183,9 @@ func (d *P2CDiscovery) IncInflight(addr string) {
 	}
 }
 
+// 外部调用者在发起请求前调用 IncInflight
+// 在请求完成后调用 DecInflight
+// 通过 DecInflight的递减确保计数器不会为负数
 func (d *P2CDiscovery) DecInflight(addr string) {
 	d.mu.Lock()
 	defer d.mu.Unlock()

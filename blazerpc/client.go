@@ -136,6 +136,15 @@ func NewClient(conn net.Conn, opt *Option) (*Client, error) {
 	return newClientCodec(f(conn), opt), nil
 }
 
+// 客户端                                代理/服务器
+// |                                      |
+// |--- TCP连接建立 ----------------------->|
+// |                                      |
+// |--- CONNECT /_geerpc_ HTTP/1.0\r\n\r\n-->|
+// |                                      |
+// |<-- HTTP/1.0 200 Connected\r\n\r\n---|
+// |                                      |
+// |--- 在TCP连接上开始RPC通信 ------------->|
 func NewHTTPClient(conn net.Conn, opt *Option) (*Client, error) {
 	// 修正 HTTP CONNECT 格式，使用 \r\n\r\n
 	_, _ = io.WriteString(conn, fmt.Sprintf("CONNECT %s HTTP/1.0\r\n\r\n", defaultRPCPath))

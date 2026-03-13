@@ -97,7 +97,8 @@ func isRealNetworkError(err error) bool {
 		strings.Contains(err.Error(), "reset") {
 		return true
 	}
-	if netErr, ok := err.(net.Error); ok {
+	var netErr net.Error
+	if errors.As(err, &netErr) {
 		return netErr.Timeout() || netErr.Temporary()
 	}
 	return false
